@@ -2,21 +2,21 @@ class Solution {
 public:
     int secondHighest(string s) {
         int n = s.length();
-        char first = -1;
-        char second = -1;
+        int first = -1;
+        int second = -1;
         for(int i = 0; i < n; i++){
             if(s[i] >= '0' && s[i] <= '9'){
-                if(s[i] > first){
+                int digit = s[i] - '0';
+                if(digit > first){
                     second = first;
-                    first = s[i];
+                    first = digit;
                 }
-                else if(s[i] < first && s[i] > second){
-                    second = s[i];
+                else if(digit < first && digit > second){
+                    second = digit;
                 }
             }
         }
-      return second == -1 ? -1 : second-'0';
+      return second;
     }
 };
 
-// 123
